@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Wang;Zhiyu;;;
+FN:Zhiyu Wang
+ORG:National University of Singapore
+TITLE:Research Fellow
+EMAIL;TYPE=INTERNET,WORK,PREF:zhiyuwang@nus.edu.sg
+EMAIL;TYPE=INTERNET:zhiyu.wang@u.nus.edu
+URL:https://zhiyuwang-nus.github.io/
+END:VCARD
