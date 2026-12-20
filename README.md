@@ -4,4 +4,4 @@ Static academic website for Zhiyu Wang, Research Fellow and PhD candidate at the
 
 ## GitHub Pages
 
-This site is published at https://zhiyuwang-nus.github.io/ from the `main` branch of the `zhiyuwang-nus/zhiyuwang-nus.github.io` repository. Keep the four pages, shared files, `assets`, and `.nojekyll` at the repository root. The public site does not expose a downloadable CV or personal phone number.
+This site is published at https://zhiyuwang-nus.github.io/ from the `main` branch of the `zhiyuwang-nus/zhiyuwang-nus.github.io` repository. Keep the four pages, shared files, `assets`, and `.nojekyll` at the repository root. The downloadable academic profile is based on public website information. No telephone number is included.
