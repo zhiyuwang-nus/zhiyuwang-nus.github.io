@@ -39,3 +39,23 @@ html:not(.js) .nav-shell{height:auto;flex-wrap:wrap;padding-block:10px}#navigati
 @media(max-width:680px){.jump{justify-content:space-between;gap:6px}.jump a{min-height:40px}.jump{padding-bottom:10px}}
 @media(max-width:850px){.js #navigation.open{max-height:calc(100dvh - 61px);overflow-y:auto}}
 @media(min-width:851px) and (max-width:960px){.filters{flex-wrap:wrap}.foot-links{flex-wrap:wrap}.foot-row{align-items:start}}
+
+
+/* Research questions use the same column grid as the introductory essay. */
+.page-insights .research-top,.essay{display:grid;grid-template-columns:4fr 6fr;align-items:start;gap:6%}
+.page-insights .research-top h2,.essay h2{margin-top:18px;font-size:clamp(30px,2.55vw,38px);line-height:1.14}
+.page-insights .research-top h2{color:var(--accent);max-width:24ch}
+.vision p,.essay p{font-size:16px;max-width:66ch;line-height:1.6}
+.vision p+p{margin-top:13px}
+.essay{padding:48px 0;border-top:1px solid var(--line)}
+.essay .question{font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:14px;font-size:20px;line-height:1.4}
+.essay h3{margin:24px 0 12px}
+.essay .related a{padding-block:11px}
+.theme-preview{display:block;border-top:1px solid var(--line);padding-top:18px}
+.theme-preview h3{margin:12px 0 8px}
+.paper-row{padding-block:17px}
+.highlights{padding-block:44px}
+.journal strong{font-weight:620}
+@media(min-width:851px) and (max-width:1100px){#navigation{gap:14px}.nav-shell{font-size:14px;gap:10px}.nav-actions{gap:5px}.wide-mail{padding-left:10px}}
+@media(max-width:850px){.page-insights .research-top,.essay{grid-template-columns:1fr;gap:18px}.page-insights .research-top h2{max-width:38ch;margin-top:12px}.essay{padding:32px 0}.themes{grid-template-columns:1fr;gap:22px}}
+@media(max-width:680px){.vision p,.essay p{font-size:15px}.essay .question{font-size:17px}.highlights{padding-block:30px}.paper-row{padding-block:14px}.essay h2{font-size:clamp(25px,7.6vw,34px)}.essay h2,.theme-preview h3{margin-top:8px}}

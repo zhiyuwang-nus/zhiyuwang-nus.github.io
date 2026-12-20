@@ -33,8 +33,7 @@ all('[data-figure]').forEach(link=>link.onclick=e=>{
   if(!window.HTMLDialogElement)return;
   e.preventDefault();
   const box=$('.viewer'),fig=link.closest('figure');
-  $('img',box).src=link.href;
-  $('img',box).alt=$('img',link).alt;
+  $('.viewer-art',box).replaceChildren(link.firstElementChild.cloneNode(true));
   $('h2',box).textContent=$('figcaption',fig).lastChild.textContent.trim();
   $('p',box).textContent=$('.description',fig).textContent;
   box.showModal();
