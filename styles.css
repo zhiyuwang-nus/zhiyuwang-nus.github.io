@@ -59,7 +59,29 @@ html:not(.js) .nav-shell{height:auto;flex-wrap:wrap;padding-block:10px}#navigati
 @media(min-width:851px) and (max-width:1100px){#navigation{gap:14px}.nav-shell{font-size:14px;gap:10px}.nav-actions{gap:5px}.wide-mail{padding-left:10px}}
 @media(max-width:850px){.page-insights .research-top,.essay{grid-template-columns:1fr;gap:18px}.page-insights .research-top h2{max-width:38ch;margin-top:12px}.essay{padding:32px 0}.themes{grid-template-columns:1fr;gap:22px}}
 @media(max-width:680px){.vision p,.essay p{font-size:15px}.essay .question{font-size:17px}.highlights{padding-block:30px}.paper-row{padding-block:14px}.essay h2{font-size:clamp(25px,7.6vw,34px)}.essay h2,.theme-preview h3{margin-top:8px}}
-.essay>header{min-width:0}.insight-media{display:block;width:100%;max-width:100%;height:auto;margin-top:18px;border-radius:12px;object-fit:contain}
+.essay>header{min-width:0}.insight-media{display:block;width:100%;max-width:100%;height:auto;border-radius:12px;object-fit:contain}
 .insight-figure{margin:0}
 .insight-figure figcaption{font-size:14px;color:var(--sub);line-height:1.5;margin-top:10px}
 .insight-media{aspect-ratio:1200/696;background:#e7f4f6}
+.animation-open{aspect-ratio:1200/696;margin-top:18px;cursor:zoom-in;background-size:cover;border-radius:12px}
+.animation-open video,.animation-open span{pointer-events:none}
+.animation-viewer{width:min(96%,1100px);max-height:94dvh}
+.animation-viewer .icon-btn{flex:none}
+.animation-viewer video{margin:16px auto;max-height:64vh;max-height:64dvh;background:transparent}
+html:has(.animation-viewer[open]){overflow:hidden}
+@media(max-width:850px){
+  .animation-viewer{width:98%;max-width:98%;padding:14px 6px}
+  .animation-viewer .dialog-head,.animation-viewer p{padding-inline:8px;gap:8px}
+  .animation-viewer h2{font-size:22px}
+}
+@media(min-width:601px) and (max-width:850px){
+  .insight-figure{max-width:540px;margin-inline:auto}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .insight-figure{max-width:min(100%,85vh);margin-inline:auto}
+  .animation-viewer{padding-block:6px}
+  .animation-viewer .dialog-head{gap:10px}
+  .animation-viewer video{margin:4px auto;max-height:72dvh}
+  .animation-viewer h2{font-size:20px}
+  .animation-viewer p{font-size:14px}
+}

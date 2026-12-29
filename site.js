@@ -128,31 +128,55 @@ function initArchive(){
  });
 }
 
-// Keep native playback controls available when automatic playback is disabled.
-if ($('.insight-media') && 'IntersectionObserver' in window) {
+const animationViewer = $('.animation-viewer');
+if (animationViewer) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set(), paused = new Set();
-  function sync(video) {
-    if (!visible.has(video) || document.hidden) {
-      video.pause();
-    } else if (!motion.matches && !navigator.connection?.saveData && !paused.has(video)) {
-      video.play().catch(() => {});
+  const inView = new Set();
+  const links = all('.animation-open');
+  let active = null;
+  function syncAnimations() {
+    for (const link of links) {
+      const video = link === active ? $('video',animationViewer) : $('video',link);
+      const play = active ? link === active : inView.has(link) && !motion.matches;
+      if (!play || document.hidden) video.pause();
+      else if (video.paused) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
     }
   }
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, intersectionRatio} of entries) {
-      if (intersectionRatio >= .35) visible.add(target);
-      else visible.delete(target);
-      sync(target);
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .25) inView.add(entry.target);
+      else inView.delete(entry.target);
     }
-  }, {threshold: .35});
-  for (const video of all('.insight-media')) {
-    video.addEventListener('pause', () => {
-      if (visible.has(video) && !document.hidden && !motion.matches) paused.add(video);
+    syncAnimations();
+  }, {threshold: .25}) : null;
+  for (const link of links) {
+    if (observer) observer.observe(link);
+    else inView.add(link);
+    link.addEventListener('click', event => {
+      if (!animationViewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (active) return;
+      active = link;
+      const video = $('video',link);
+      $('h2',animationViewer).textContent = video.getAttribute('aria-label');
+      $('#viewer-note').textContent = $('figcaption',link.closest('figure')).textContent;
+      link.style.backgroundImage = 'url("' + video.poster + '")';
+      $('.viewer-art',animationViewer).append(video);
+      animationViewer.showModal();
+      syncAnimations();
     });
-    video.addEventListener('play', () => paused.delete(video));
-    observer.observe(video);
   }
-  document.addEventListener('visibilitychange', () => visible.forEach(sync));
-  motion.addEventListener('change', () => visible.forEach(v => motion.matches ? v.pause() : sync(v)));
+  animationViewer.addEventListener('close', () => {
+    active.prepend($('video',animationViewer));
+    active.style.backgroundImage = '';
+    active.focus({preventScroll:true});
+    active = null;
+    syncAnimations();
+  });
+  document.addEventListener('visibilitychange',syncAnimations);
+  motion.addEventListener('change',syncAnimations);
+  syncAnimations();
 }
