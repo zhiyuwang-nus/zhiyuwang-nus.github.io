@@ -127,3 +127,32 @@ function initArchive(){
    format('text');box.showModal();
  });
 }
+
+// Keep native playback controls available when automatic playback is disabled.
+if ($('.insight-media') && 'IntersectionObserver' in window) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set(), paused = new Set();
+  function sync(video) {
+    if (!visible.has(video) || document.hidden) {
+      video.pause();
+    } else if (!motion.matches && !navigator.connection?.saveData && !paused.has(video)) {
+      video.play().catch(() => {});
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio >= .35) visible.add(target);
+      else visible.delete(target);
+      sync(target);
+    }
+  }, {threshold: .35});
+  for (const video of all('.insight-media')) {
+    video.addEventListener('pause', () => {
+      if (visible.has(video) && !document.hidden && !motion.matches) paused.add(video);
+    });
+    video.addEventListener('play', () => paused.delete(video));
+    observer.observe(video);
+  }
+  document.addEventListener('visibilitychange', () => visible.forEach(sync));
+  motion.addEventListener('change', () => visible.forEach(v => motion.matches ? v.pause() : sync(v)));
+}
